@@ -24,3 +24,16 @@ test("signale une erreur sur une trame mal formée", async ({ page }) => {
   await expect(page.locator("#feedback")).toContainText("Erreur :");
   await expect(page.locator("#telemetry-rows tr")).toHaveCount(0);
 });
+
+test("compte les trames archivees en alerte", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#alert-count")).toHaveText("0");
+
+  await page.fill("#telemetry-input", "SAT1|BAT:15|TEMP:22|MODE:SAFE");
+  await page.click('button[type="submit"]');
+  await expect(page.locator("#alert-count")).toHaveText("1");
+
+  await page.fill("#telemetry-input", "SAT1|BAT:80|TEMP:22|MODE:NOMINAL");
+  await page.click('button[type="submit"]');
+  await expect(page.locator("#alert-count")).toHaveText("1");
+});

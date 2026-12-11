@@ -9,6 +9,7 @@ export function initApp(doc = document) {
   const passStatus = doc.getElementById("pass-status");
   const feedback = doc.getElementById("feedback");
   const tbody = doc.getElementById("telemetry-rows");
+  const alertCount = doc.getElementById("alert-count");
 
   if (!form || !input || !tbody) return;
 
@@ -39,6 +40,9 @@ export function initApp(doc = document) {
     }
 
     history.unshift(parsed);
+    if (alertCount) {
+      alertCount.textContent = String(history.filter((item) => item.alert).length);
+    }
     feedback.textContent = parsed.alert
       ? `Alerte détectée sur ${parsed.satId} (${parsed.version})`
       : `Trame ${parsed.version} archivée pour ${parsed.satId}`;

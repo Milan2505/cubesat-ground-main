@@ -1,5 +1,8 @@
 # Station Sol CubeSat 3U - MVP (Atelier DevOps)
 
+<!-- In a fork, replace labasse and cubesatground with the GitHub Pages owner and repository name. -->
+[![Test coverage](https://labasse.github.io/cubesatground/badges/coverage.svg)](https://labasse.github.io/cubesatground/)
+
 Application web statique (Vanilla JS, ES Modules) simulant l'interface de réception, de décodage et d'archivage de télémétrie de la station sol du projet CubeSat 3U.
 
 Ce dépôt sert de base à un atelier :
@@ -59,6 +62,14 @@ Une alerte (`alert: true`) est déclenchée lorsque la batterie est inférieure 
 | `npm run test:unit` | Exécute les tests unitaires sur le parseur et les fenêtres de passage | `node --test`[cite: 12] |
 | `npm run test:e2e` | Exécute les tests fonctionnels dans un navigateur headless | Playwright[cite: 14] |
 | `npm test` | Enchaîne les tests unitaires puis les tests fonctionnels | `node --test` + Playwright[cite: 12, 14] |
+
+## Couverture des tests
+
+La CI mesure la couverture des tests unitaires avec le rapport intégré au test runner Node.js, fabrique le badge SVG sans service externe et publie le site ainsi que le badge sur GitHub Pages. Le workflow exécute aussi un test de fumée après le déploiement.
+
+Pour lancer la mesure en local : `npm run test:unit:coverage`. Le résumé JSON est écrit dans `coverage/coverage-summary.json` et sert à générer `site/badges/coverage.svg`.
+
+Pour afficher le badge de votre fork, remplacez `labasse` et `cubesatground` dans l'URL de l'image ci-dessus par le propriétaire et le nom de votre dépôt GitHub Pages. La page `Settings / Pages` doit utiliser la source **GitHub Actions**.
 
 ## Pipeline CI/CD et environnements
 
