@@ -69,3 +69,19 @@ export function evaluatePassWindow(elevationDeg, minElevationDeg = 15) {
     minElevationDeg,
   };
 }
+
+export function filterTelemetryFrames(
+  frames,
+  { alertsOnly = false, satId = "" } = {},
+) {
+  const normalizedSat = satId.trim().toLowerCase();
+  return frames.filter((frame) => {
+    if (alertsOnly && !frame.alert) {
+      return false;
+    }
+    if (normalizedSat && !frame.satId.toLowerCase().includes(normalizedSat)) {
+      return false;
+    }
+    return true;
+  });
+}

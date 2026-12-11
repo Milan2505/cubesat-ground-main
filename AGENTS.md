@@ -17,6 +17,7 @@
 ## Project conventions
 
 - Keep browser code dependency-light and compatible with the supported Node.js 24 CI runtime.
+- Render dynamic telemetry values with DOM text APIs (`textContent`) rather than `innerHTML`.
 - Use `npm run test:unit`, `npm run test:unit:coverage`, and `npm run test:e2e` for their respective checks.
 - Coverage measurement is implemented by `scripts/test-coverage.js`; keep its JSON summary aligned with the Node.js test runner report.
 - Do not commit generated `site/` output. GitHub Pages receives it as a workflow artifact.

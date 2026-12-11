@@ -32,21 +32,33 @@
       </section>
 
       <section class="card">
-        <h2>Journal télémétrie</h2>
-        <p>Trames en alerte : <strong id="alert-count">0</strong></p>
-        <table>
-          <thead>
-            <tr>
-              <th>Satellite</th>
-              <th>Format</th>
-              <th>Batterie</th>
-              <th>Température</th>
-              <th>Mode</th>
-              <th>État</th>
-            </tr>
-          </thead>
-          <tbody id="telemetry-rows"></tbody>
-        </table>
+        <h2 id="journal-heading">Journal télémétrie</h2>
+        <div class="journal-controls">
+          <p>Trames en alerte : <strong id="alert-count">0</strong></p>
+          <div class="filters">
+            <label for="sat-filter">Satellite :</label>
+            <input id="sat-filter" type="text" placeholder="Ex: SAT1" />
+            <label class="checkbox-label" for="alerts-only-filter">
+              <input id="alerts-only-filter" type="checkbox" />
+              Afficher uniquement les alertes
+            </label>
+          </div>
+        </div>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="journal-heading">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Satellite</th>
+                <th scope="col">Format</th>
+                <th scope="col">Batterie</th>
+                <th scope="col">Température</th>
+                <th scope="col">Mode</th>
+                <th scope="col">État</th>
+              </tr>
+            </thead>
+            <tbody id="telemetry-rows"></tbody>
+          </table>
+        </div>
       </section>
     </main>
 
